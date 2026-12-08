@@ -10,6 +10,7 @@ button{font-size:18px;border:0;border-radius:10px;padding:12px 26px;margin:8px 4
 const LEDGER='https://script.google.com/macros/s/AKfycbwv3stPIbIGqJ-5JGjxGTf9hP6pMf-It8wPig6OjyntD3WAqP4moaSy1t83TUcZcZ18/exec';
 const q=new URLSearchParams(location.search),a=q.get('a'),t=q.get('t')||'',y=q.get('y')==='1'?'1':'0',c=document.getElementById('c');
 const T={pay:{1:['💰 입금을 확인하셨나요?','확인을 누르면 라이선스 키가 구매자에게 이메일로 자동 발송됩니다.','✅ 입금 확인 · 키 발송'],0:['구매 신청을 취소할까요?','','❌ 신청 취소']},
+ evp:{1:['📸 후기 3곳을 확인하셨나요?','확인을 누르면 1년 이용권 키가 신청자에게 이메일로 자동 발송됩니다.','✅ 확인 · 키 발송'],0:['이벤트 신청을 반려할까요?','선착순 자리가 다시 비워집니다.','❌ 반려']},
  ans:{1:['기기 교체를 승인할까요?','가장 오래 쓰지 않은 기기가 빠지고 새 기기가 등록됩니다.','✅ 승인'],0:['기기 교체 요청을 거절할까요?','','❌ 거절']}};
 if(!T[a]||!/^[0-9a-f]{20}$/.test(t))c.textContent='잘못된 주소입니다.';
 else{const [h,d,b]=T[a][y];c.innerHTML='<p><b>'+h+'</b></p>'+(d?'<p class="m">'+d+'</p>':'')+'<button id="go">'+b+'</button><button class="s" onclick="window.close()">닫기</button>';

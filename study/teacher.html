@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f2b46">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>살피온 스터디 선생님 연결</title>
+<style>
+:root{--navy:#1f2b46;--ink:#1f2b46;--sub:#566378;--bg:#f1f6f4;--line:#d3dfda;--green:#157a52;--leaf:#5cc98a;--mint:#dff3e8;--blue:#2563eb;--sun:#f5b03a;--red:#b93838}
+*{box-sizing:border-box;min-width:0}html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input,select,textarea{border:1px solid #8b9aa5;border-radius:6px;background:#fff;padding:9px 11px;min-height:44px;width:100%}textarea{resize:vertical}
+input[type=checkbox]{width:23px;height:23px;min-height:0;accent-color:var(--green);flex:none}
+header{background:var(--navy);color:#fff;padding:18px max(20px,calc(50vw - 540px)) 0}header>div{display:flex;gap:14px;align-items:center}header svg{width:46px;height:46px;flex:none}header h1{font-size:25px;line-height:1.3}header p{color:#c5d0e3;font-size:15px}
+nav{display:flex;gap:4px;margin-top:16px;overflow-x:auto}nav button{flex:none;padding:10px 18px;min-height:48px;font-weight:700;color:#c5d0e3;border-radius:10px 10px 0 0}nav [aria-current]{background:var(--bg);color:var(--ink)}
+main{max-width:1120px;margin:0 auto;padding:24px 20px 60px}.cols{display:grid;gap:28px 48px}@media(min-width:860px){.cols{grid-template-columns:1.1fr 1fr}}
+h2{font-size:19px;margin-bottom:10px}h3{font-size:16px;margin:16px 0 6px}.muted{color:var(--sub);font-size:14px}
+.btn{background:var(--blue);color:#fff;border-radius:6px;padding:9px 16px;font-weight:700;min-height:44px}.btn.line{background:#fff;color:var(--ink);border:1px solid #8b9aa5;font-weight:600}.link{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;min-height:44px}
+.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.row>label{flex:1 1 120px}label{display:grid;gap:3px;font-size:14px;font-weight:600}label input,label select,label textarea{font-size:16px;font-weight:400}form{display:grid;gap:12px}.chk{display:flex;gap:10px;align-items:center;min-height:44px}
+.note{background:var(--mint);padding:13px 15px;border-left:4px solid var(--green)}.warn{background:#fff3d9;border-color:var(--sun)}
+.stage{background:#fff;border:1px solid var(--line);padding:18px;text-align:center}.stage svg{display:block;width:100%;max-width:380px;margin:0 auto}.stage p{margin-top:8px}.empty{display:grid;place-items:center;min-height:280px;color:var(--sub)}
+.evs li{display:grid;grid-template-columns:23px minmax(0,1fr) 112px 44px;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}.evs{background:#fff;border:1px solid var(--line);padding:0 12px;max-height:440px;overflow:auto}.evs select{padding:6px}.del{color:var(--sub);width:44px;height:44px;font-size:20px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;background:#fff}th,td{border:1px solid var(--line);text-align:center;font-size:14px;padding:4px 1px}th{background:var(--mint)}th:first-child{width:34px}td input{border:0;text-align:center;padding:6px 1px;border-radius:0}
+video{width:100%;aspect-ratio:4/3;object-fit:cover;background:#000;border-radius:8px}video[hidden]{display:none}
+.card{background:#fff;border:1px solid var(--line);padding:16px 18px;margin-bottom:14px}.card h2{margin:0}.card div.line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:5px 0}
+.ask{background:var(--mint);padding:10px 14px;margin-top:10px}
+summary{cursor:pointer;color:var(--green);font-weight:700;padding:10px 0;min-height:44px}
+#big{border:0;padding:20px;width:100vw;height:100dvh;max-width:none;max-height:none;background:#fff;text-align:center}#big svg{width:auto;height:min(78dvh,92vw);max-width:100%;margin:0 auto;display:block}#big h2{font-size:clamp(22px,4vw,38px)}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:8px;z-index:9;max-width:90vw}#toast:empty{display:none}
+</style>
+</head>
+<body>
+<header><div><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#ffc53d"/><path d="M12 62q20-9 38 5 18-14 38-5v18q-20-8-38 5-18-13-38-5z" fill="#1f2b46"/><path d="M17 50q33-37 66 0-33 32-66 0z" fill="#fff" stroke="#157a52" stroke-width="6"/><circle cx="50" cy="49" r="11" fill="#1f2b46"/><circle cx="54" cy="45" r="3.5" fill="#fff"/><path d="M50 31V20" stroke="#157a52" stroke-width="5" stroke-linecap="round"/><path d="M50 22Q34 23 32 8q17-1 18 14zM50 22q1-15 18-14-2 15-18 14z" fill="#157a52"/></svg><div><h1>살피온 스터디 선생님 연결</h1><p>학급 소식을 QR로 나누고, 학생이 보낸 카드를 열어요.</p></div></div><nav aria-label="메뉴" id="nav"></nav></header>
+<main id="m"></main><dialog id="big"></dialog><div id="toast" role="status"></div>
+<script>
+'use strict';
+const DAY=['일','월','화','수','목','금','토'],$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const key=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),dt=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)},add=(k,n)=>{const d=dt(k);d.setDate(d.getDate()+n);return key(d)},pretty=k=>{const d=dt(k);return `${d.getMonth()+1}월 ${d.getDate()}일 (${DAY[d.getDay()]})`};
+const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o),isDay=k=>typeof k==='string'&&/^\d{4}-\d\d-\d\d$/.test(k)&&key(dt(k))===k;
+const te=new TextEncoder(),td=new TextDecoder(),b64=u=>{let s='';u=new Uint8Array(u);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)},ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+/* ---- 학교 행사 읽기: 글과 파일에서 날짜와 행사 이름을 찾는다 ---- */
+const schoolYear=(k=key())=>{const[y,m]=k.split('-').map(Number);return m>=3?y:y-1};
+const HOLI=/공휴일|대체휴|재량휴업|휴업일|삼일절|3\.1절|어린이날|현충일|제헌절|광복절|개천절|한글날|추석|설날|연휴|성탄절|신정|근로자의 날|노동절|선거일|부처님|석가탄신|방학식?$|토요휴업/;
+const NOTDAY=/^\s*(학년|교시|시간|시|차|반|명|개|회|월|절|운동|전쟁|민주|혁명|점|배|인|층|주|호|%|km|[:\/]?\d|:)/;
+function findDates(s,ctx){ // 한 줄 안의 날짜를 앞에서부터 찾는다
+  const W='(?:[ \\t]*(?:[(（]\\s*[월화수목금토일](?:요일)?[^)）\\d]{0,6}[)）]|[월화수목금토일](?:요일)?(?=[\\t ,]|$)))?';
+  const re=new RegExp("(?:(20\\d\\d|['’]\\d\\d)\\s*([.\\-/]|년)\\s*)?(1[0-2]|0?[1-9])(\\s*월\\s*|\\s*\\.\\s*|/|-)(3[01]|[12]\\d|0?[1-9])(?!\\d)(\\s*일|\\.)?"+W,'g');
+  const tail=new RegExp("^[ \\t]*[~∼～〜–-][ \\t]*(?:(?:20\\d\\d|['’]\\d\\d)\\s*[.\\-/년]\\s*)?(?:(1[0-2]|0?[1-9])(?:\\s*월\\s*|\\s*\\.\\s*|/|-))?(3[01]|[12]\\d|0?[1-9])(?!\\d)(\\s*일|\\.)?"+W);
+  const out=[],push=(y,m,d,a,b)=>{
+    const st=mk(y,m,d);if(!st)return b;let end='';const t=tail.exec(s.slice(b));
+    if(t&&(t[3]||!NOTDAY.test(s.slice(b+t[0].length)))){const m2=+(t[1]||m);let y2=+st.slice(0,4);if(m2<m)y2++;const e=mk(y2,m2,+t[2]);if(e&&e>st&&dt(e)-dt(st)<100*864e5){end=e}b+=t[0].length}
+    out.push({date:st,end,a,b});ctx.m=m;ctx.y=y;return b};
+  const mk=(y,m,d)=>{const k=`${y||(m>=3?ctx.sy:ctx.sy+1)}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;return isDay(k)?k:''};
+  let r;
+  if((r=/^\s*(1[0-2]|0?[1-9])\t\s*(3[01]|[12]\d|0?[1-9])\s*\t\s*[월화수목금토일]?(?=\t|$)/.exec(s))){push(0,+r[1],+r[2],0,r[0].length);return out}
+  while((r=re.exec(s))){
+    const pre=s[r.index-1]||'',y=r[1]?(r[1].length===4?+r[1]:2000+ +r[1].slice(1)):0,after=s.slice(re.lastIndex);
+    const loose=!r[6]||r[6]==='.';
+    if(/[\d.:\/]/.test(pre)||(r[4]==='-'&&!y)||(loose&&!/[)）월화수목금토일]$/.test(r[0])&&NOTDAY.test(after))){re.lastIndex=r.index+Math.max(1,r[3].length);continue}
+    re.lastIndex=push(y,+r[3],+r[5],r.index,re.lastIndex);
+  }
+  if(out.length)return out;
+  if((r=/^\s*(?:(20\d\d)\s*[년.]\s*)?(1[0-2]|0?[1-9])\s*월(?![가-힣])[ \t]*/.exec(s))){ctx.m=+r[2];ctx.y=+r[1]||0;ctx.off=r[0].length}else ctx.off=0;
+  if(ctx.m){const h=s.slice(ctx.off),q=new RegExp('^[\\s•·▪◦○●\\-*]*(3[01]|[12]\\d|0?[1-9])(?!\\d)(?:(\\s*일)(?![가-힣])'+W+'|[ \\t]*[(（]?[월화수목금토일](?:요일)?[)）]?(?=[\\t ,]|$)|(?=\\s*[~∼～]\\s*\\d{1,2}(?:\\s*일|\\t))|(?=\\t))').exec(h);
+    if(q)push(ctx.y,ctx.m,+q[1],0,ctx.off+q[0].length)}
+  return out;
+}
+const tidy=s=>s.replace(/\s+/g,' ').replace(/^(?:[\s,.:;~·•▪◦○●■□◆◇※*|\/)）\]\-–]|[월화수목금토일](?:[~∼-][월화수목금토일])?(?=\s))+/,'').replace(/^\d{1,2}:\d\d(?:\s*[~∼-]\s*\d{1,2}:\d\d)?\s*/,'').replace(/[\s,.:;~·|\/(（\[\-–]+$/,'').trim().slice(0,60);
+function titles(s){
+  const p=[];let d=0,c='';for(const x of s){if('(（['.includes(x))d++;if(')）]'.includes(x)&&d)d--;if(!d&&/[,、•▪◦]/.test(x)){p.push(c);c=''}else c+=x}p.push(c);
+  const t=p.map(tidy).filter(Boolean);return t.length>1&&t.every(x=>x.length>=3&&!/^\d/.test(x))?t:[tidy(s)];
+}
+function matrix(lines,i,ctx,add){ // 가로로 달, 세로로 날짜가 놓인 표
+  const h=lines[i].split('\t'),ms=[];h.forEach((c,x)=>{const r=/^\s*(1[0-2]|0?[1-9])\s*월\s*$/.exec(c);if(r)ms.push([x,+r[1]])});if(ms.length<2)return 0;
+  let n=0,j=i+1;
+  for(;j<lines.length;j++){const c=lines[j].split('\t'),day=x=>/^\s*(3[01]|[12]\d|0?[1-9])\s*일?\s*$/.test(x||'')?parseInt(x):0;if(c.length<2||c.filter(x=>/^\s*(1[0-2]|0?[1-9])\s*월\s*$/.test(x)).length>1)break;
+    let any=day(c[0]);if(!any&&!ms.some(([x])=>day(c[x]))){if(c.some(x=>/^[월화수목금토일]$|^일자?$|^요일$|행사/.test(x.trim()))||!c.join('').trim())continue;break}
+    ms.forEach(([x,m],q)=>{const cs=c.slice(x,ms[q+1]?ms[q+1][0]:c.length),k=cs.findIndex(day),d=k>=0?day(cs[k]):any,t=cs.filter((v,z)=>z!==k&&!/^\s*[월화수목금토일]?\s*$/.test(v)).join(' ');
+      const key_=`${m>=3?ctx.sy:ctx.sy+1}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;if(d&&t.trim()&&isDay(key_)){titles(t).forEach(z=>add(key_,'',z));n++}})}
+  return n?j-1:0;
+}
+const yearIn=t=>+(/(20\d\d)\s*학년도/.exec(t)||/(20\d\d)\s*[년.\-/]/.exec(t)||[])[1]||0;
+function parseEvents(text,sy){
+  if(/BEGIN:VCALENDAR/.test(text))return parseIcs(text);
+  const ctx={sy,m:0,y:0},out=[],seen=new Set(),lines=String(text).replace(/\r\n?/g,'\n').replace(/\u00a0/g,' ').split('\n').slice(0,5000);let head='';
+  const add=(date,end,title)=>{const k=date+title;if(title.length<2||/^[\d\s.:~-]+$/.test(title)||seen.has(k)||out.length>=400)return;seen.add(k);out.push({date,end,title,on:!HOLI.test(title)})};
+  for(let i=0;i<lines.length;i++){const s=lines[i];if(!s.trim())continue;
+    const mx=matrix(lines,i,ctx,add);if(mx){i=mx;continue}
+    const f=findDates(s,ctx);
+    if(!f.length){const r=/^\W*(?:행사\s*명|행사|제목|대회\s*명|프로그램\s*명?)\s*[:：\t]\s*(.+)/.exec(s);if(r)head=tidy(r[1].replace(/\s*안내(문)?\s*$/,''));else if(!/^[^가-힣]*(?:장소|대상|내용|방법|문의|준비물|강사|시간|비고|인원|주최|주관)\s*[:：\t]/.test(s)){const t=tidy(s.replace(/^\s*(?:\d+|[가-하])[.)]\s*/,'').replace(/\s*안내(문)?\s*$/,''));if(t&&t.length<=45&&!/[.!?다요]$/.test(t))head=t}continue}
+    const before=s.slice(0,f[0].a),after=s.slice(f[f.length-1].b),lab=/(?:일\s*시|날\s*짜|일\s*자|기\s*간|행사\s*일)\s*[)）]?\s*[:：\t]?\s*$/.test(before.trim());
+    if(lab){const p=/(신청|접수|모집|제출|참가\s*신청)/.exec(before);const t=head||tidy(before);f.forEach(x=>add(x.date,x.end,p&&head?tidy(head.slice(0,50)+' '+p[1]):t));continue}
+    if(tidy(before.slice(0))&&!tidy(after)||(f.length===1&&tidy(before).length>=2&&/^[\s(（\[]*$/.test(before.slice(-1))&&/^\s*[)）\]]/.test(after))){let p=0;f.forEach(x=>{titles(s.slice(p,x.a)).forEach(t=>add(x.date,x.end,t));p=x.b});continue}
+    f.forEach((x,n)=>{const seg=s.slice(x.b,f[n+1]?f[n+1].a:s.length);let ts=titles(seg);if(!n&&f.length===1&&tidy(before.replace(/^\s*\d+[.)]\s*/,''))&&!/^\s*\d{1,2}\s*월?\s*$/.test(before)){const t=tidy(before.replace(/^\s*\d+[.)]\s*/,''));ts=[t.length>=2?t:ts[0]]}ts.forEach(t=>add(x.date,x.end,t))});
+  }
+  return out.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+}
+function parseIcs(t){
+  const un=x=>x.replace(/\\n/gi,' ').replace(/\\([\\;,])/g,'$1');
+  return t.replace(/\r?\n[ \t]/g,'').split('BEGIN:VEVENT').slice(1,401).map(b=>{const g=n=>(new RegExp('^'+n+'(?:;[^:\\n]*)?:(.*)$','m').exec(b)||[])[1]?.trim()||'';
+    const k=v=>{const r=/^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)\d\d(Z)?)?/.exec(v);return r?(r[6]?key(new Date(Date.UTC(+r[1],r[2]-1,+r[3],+r[4],+r[5]))):`${r[1]}-${r[2]}-${r[3]}`):''};
+    const date=k(g('DTSTART')),e=g('DTEND');let end=k(e);if(isDay(end)&&!e.includes('T'))end=add(end,-1);const title=tidy(un(g('SUMMARY')));return{date,end:isDay(end)&&end>date?end:'',title,on:!HOLI.test(title)}}).filter(x=>isDay(x.date)&&x.title).sort((a,b)=>a.date<b.date?-1:1);
+}
+
+/* ---- 연결 코드: 학생 앱과 선생님 페이지가 함께 쓴다. 자료를 줄여 QR에 담고, 길면 여러 장으로 나눈다 ---- */
+const u64=u=>b64(u).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),un64=s=>ub(s.replace(/-/g,'+').replace(/_/g,'/'));
+async function pipe(u8,T,max){const t=new T('deflate-raw'),w=t.writable.getWriter(),r=t.readable.getReader(),c=[];let n=0;const wr=w.write(u8).then(()=>w.close());wr.catch(()=>{});
+  for(;;){const{done,value}=await r.read();if(done)break;n+=value.length;if(n>max){r.cancel().catch(()=>{});throw Error('big')}c.push(value)}
+  const o=new Uint8Array(n);let p=0;c.forEach(x=>{o.set(x,p);p+=x.length});return o}
+const pack=async o=>pipe(te.encode(JSON.stringify(o)),CompressionStream,3e5),unpack=async u=>JSON.parse(td.decode(await pipe(u,DecompressionStream,3e5)));
+const EC={name:'ECDH',namedCurve:'P-256'};
+async function cardKey(priv,pub,salt){const s=await crypto.subtle.deriveBits({name:'ECDH',public:pub},priv,256);return crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt,info:te.encode('salpion-study-card-1')},await crypto.subtle.importKey('raw',s,'HKDF',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function sealCard(pubRaw,cid,obj){ // 선생님 기기만 열 수 있게 잠근다. 한 번 쓰는 열쇠로 카드마다 다르게 만든다
+  const e=await crypto.subtle.generateKey(EC,false,['deriveBits']),ep=new Uint8Array(await crypto.subtle.exportKey('raw',e.publicKey)),iv=rnd(12);
+  const k=await cardKey(e.privateKey,await crypto.subtle.importKey('raw',pubRaw,EC,false,[]),ep),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:te.encode(cid)},k,await pack(obj)));
+  const o=new Uint8Array(77+ct.length);o.set(ep);o.set(iv,65);o.set(ct,77);return 's.'+u64(o)}
+async function openCard(priv,cid,code){const u=un64(code.slice(2)),ep=u.slice(0,65),k=await cardKey(priv,await crypto.subtle.importKey('raw',ep,EC,false,[]),ep);
+  return unpack(new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(65,77),additionalData:te.encode(cid)},k,u.slice(77))))}
+const ONE=420;
+function parts(code,base){ // 짧으면 한 장, 길면 번갈아 보여 줄 여러 장
+  if(code.length<=ONE)return[base?base+'#'+code:code];let h=7;for(const c of code)h=(h*31+c.charCodeAt(0))>>>0;const id=(h%1679616).toString(36).padStart(4,'0'),n=Math.ceil(code.length/320);return[...Array(n)].map((_,i)=>`p.${id}.${i+1}.${n}.${code.slice(i*320,i*320+320)}`)}
+function gather(){ // 여러 장의 QR을 모은다. 다 모이면 코드를 돌려준다
+  let id='',n=0,got=new Map();return t=>{t=String(t).trim();const h=t.indexOf('#');if(h>=0)t=t.slice(h+1);if(/^[cns]\.[\w-]+$/.test(t))return{code:t};
+    const r=/^p\.([\w-]{4})\.(\d{1,2})\.(\d{1,2})\.([\w.-]+)$/.exec(t);if(!r||+r[2]<1||+r[2]>+r[3])return null;if(r[1]!==id||+r[3]!==n){id=r[1];n=+r[3];got=new Map()}got.set(+r[2],r[4]);
+    if(got.size<n)return{have:got.size,n};const c=[...Array(n)].map((_,i)=>got.get(i+1)).join('');return/^[cns]\.[\w-]+$/.test(c)?{code:c}:null}}
+const libs={};const lib=(f,g)=>window[g]?Promise.resolve():libs[f]||=new Promise((ok,no)=>{const s=document.createElement('script');s.src='lib/'+f;s.onload=ok;s.onerror=()=>{delete libs[f];no(Error('lib'))};document.head.append(s)});
+function qrSvg(text){const q=qrcode(0,text.length>400?'L':'M');q.addData(text,'Byte');q.make();const n=q.getModuleCount();let p='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x)){let w=1;while(x+w<n&&q.isDark(y,x+w))w++;p+=`M${x+4} ${y+4}h${w}v1h-${w}z`;x+=w-1}return `<svg viewBox="0 0 ${n+8} ${n+8}" role="img" aria-label="QR 코드" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${p}" fill="#000"/></svg>`}
+let qrT=0;
+async function showQr(box,list){await lib('qrcode.js','qrcode');clearInterval(qrT);const s=list.map(qrSvg);let i=0;const d=()=>{if(!box.isConnected)return clearInterval(qrT);box.innerHTML=s[i]+(s.length>1?`<p>${i+1} / ${s.length}장. 저절로 넘어가요. 모두 읽힐 때까지 비춰 주세요.</p>`:'');i=(i+1)%s.length};d();if(s.length>1)qrT=setInterval(d,900)}
+let cam=null;
+function stopCam(){if(cam){cam.off=true;cam.st?.getTracks().forEach(t=>t.stop());cam=null}clearInterval(qrT)}
+async function readImg(src,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(src,0,0,w,h);return jsQR(x.getImageData(0,0,w,h).data,w,h)?.data}
+async function scanCam(video,info,done){ // 카메라로 QR을 읽는다. 영상은 저장하지 않는다
+  stopCam();const me=cam={};await lib('jsQR.js','jsQR');if(!navigator.mediaDevices?.getUserMedia)throw Error('cam');
+  const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280}}});if(me.off||!video.isConnected){st.getTracks().forEach(t=>t.stop());return}me.st=st;video.srcObject=st;await video.play();const g=gather();
+  const loop=async()=>{if(me.off)return;if(video.videoWidth){const k=Math.min(1,900/video.videoWidth),t=await readImg(video,Math.round(video.videoWidth*k),Math.round(video.videoHeight*k));if(me.off)return;if(t){const r=g(t);if(r?.code){stopCam();return done(r.code)}info(r?`${r.n}장 중 ${r.have}장을 읽었어요.`:'살피온 QR이 아니에요.')}}setTimeout(loop,140)};loop()}
+async function scanFiles(files){await lib('jsQR.js','jsQR');const g=gather();let last=null;for(const f of files){const b=await createImageBitmap(f);let t;for(const m of[1200,700,2000]){const k=Math.min(1,m/Math.max(b.width,b.height));t=await readImg(b,Math.round(b.width*k),Math.round(b.height*k));if(t)break}if(t){last=g(t);if(last?.code)return last.code}}return last?'part':''}
+const camErr=e=>e?.name==='NotAllowedError'?'카메라 사용이 허용되지 않았어요. 아래의 다른 방법을 써 보세요.':e?.message==='lib'?'QR 도구를 불러오지 못했어요. lib 폴더가 함께 있는지 확인하세요.':'카메라를 열 수 없어요. 아래의 다른 방법을 써 보세요.';
+const mTxt=m=>m>=60?`${Math.floor(m/60)}시간${m%60?` ${m%60}분`:''}`:`${m}분`;
+function cardText(o){const L=[`${o.no?o.no+'번 ':''}${o.nm}, ${o.at}`];
+  if(o.c)L.push('','[상담 신청]',`원하는 때: ${o.c.d} ${o.c.w}`,`주제: ${o.c.p}`,...(o.c.m?[`하고 싶은 말: ${o.c.m}`]:[]));
+  if(o.w)L.push('',`[공부 요약] ${o.w.a} ~ ${o.w.b}`,...o.w.s.map(([n,m,g])=>`- ${n} ${mTxt(m)}${g?` / 목표 ${g}시간`:''}`),`할 일 ${o.w.t}개 중 ${o.w.d}개 마침`);
+  if(o.g){L.push('','[진로와 성적]');if(o.g.h)L.push(`희망 진로: ${o.g.h}`);if(o.g.gr.length)L.push(`내신 평균(${o.g.sys}등급제): `+o.g.gr.map(([t,v])=>`${t} ${v.toFixed(2)}`).join(', '));o.g.mk.forEach(([n,d,g])=>L.push(`${n}: `+g.map(([s,v])=>`${s} ${v}`).join(', ')))}
+  return L.join('\n')}
+
+const LS='salpion-study-teacher',APP='https://classhelper-app.github.io/study/',TY=['행사','시험','수행평가','과제','기타'];
+let T={s:'',g:1,b:'',id:'',p:'',web:true,ev:[],no:'',tt:{}},tab='c',list=null,cards=[],text='',tt=0,sy=schoolYear();
+try{const o=JSON.parse(localStorage.getItem(LS));if(isObj(o))T={...T,...o,ev:Array.isArray(o.ev)?o.ev.filter(x=>isObj(x)&&isDay(x.date)):[],tt:isObj(o.tt)?o.tt:{}}}catch{}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(T))}catch{toast('저장하지 못했어요. 저장 공간을 확인하세요.')}},toast=m=>{const e=$('#toast');e.textContent=m;clearTimeout(tt);tt=setTimeout(()=>e.textContent='',3500)};
+const kdb=(mode,fn)=>new Promise((ok,no)=>{const o=indexedDB.open('salpion-study-teacher',1);o.onupgradeneeded=()=>o.result.createObjectStore('k');o.onerror=()=>no(o.error);o.onsuccess=()=>{const t=o.result.transaction('k',mode),q=fn(t.objectStore('k'));t.oncomplete=()=>{o.result.close();ok(q.result)};t.onerror=t.onabort=()=>{o.result.close();no(t.error)}}});
+const cname=()=>`${T.s} ${T.g}학년 ${T.b}반`;
+async function newKey(){const k=await crypto.subtle.generateKey(EC,false,['deriveBits']),id=u64(rnd(9));await kdb('readwrite',s=>s.put(k.privateKey,id));T.id=id;T.p=u64(await crypto.subtle.exportKey('raw',k.publicKey))}
+const typ=t=>/수행/.test(t)?'수행평가':/고사|시험|평가|수능|모의/.test(t)?'시험':/제출|과제/.test(t)?'과제':'행사';
+const evs=()=>T.ev.filter(x=>(x.end||x.date)>=key()).sort((a,b)=>a.date<b.date?-1:1);
+const code=async k=>k==='c'?'c.'+u64(await pack({v:1,id:T.id,s:T.s,g:T.g,b:T.b,p:T.p})):'n.'+u64(await pack({v:1,id:T.id,nm:cname(),ev:evs().filter(x=>x.on!==false).slice(0,80).map(x=>[x.title,x.ty,x.date,x.end||'']),no:T.no.split('\n').map(x=>x.trim().slice(0,200)).filter(Boolean).slice(0,20),...(T.useT?{tt:T.tt}:{})}));
+const stage=(l,t)=>`<div class="stage"><div id="qr"></div><p><b>${l}</b></p><p class="muted">${t}</p><div class="row" style="justify-content:center;margin-top:10px"><button class="btn" data-a="big">크게 띄우기</button><button class="btn line" data-a="copy">코드 복사</button></div></div>`;
+const webBox=()=>`<label class="chk"><input type="checkbox" id="web" ${T.web?'checked':''}> 휴대폰 기본 카메라로 찍어도 앱이 열리게 하기</label><p class="muted">끄면 앱 안의 'QR 찍기'로만 읽어요. 여러 장으로 된 QR도 앱 안에서 찍어요.</p>`;
+const V={
+ c:()=>`<div class="cols"><section><h2>우리 반 정보</h2><form data-f="cls"><div class="row"><label style="flex:2 1 180px">학교<input name="s" required maxlength="30" value="${esc(T.s)}" placeholder="예: 햇살고등학교"></label><label>학년<select name="g">${[1,2,3].map(x=>`<option ${x===+T.g?'selected':''}>${x}</option>`).join('')}</select></label><label>반<input name="b" required maxlength="6" value="${esc(T.b)}" placeholder="3"></label></div><button class="btn">${T.id?'저장':'연결 QR 만들기'}</button></form>
+  ${T.id?`<div style="margin-top:20px">${webBox()}</div><div class="note warn" style="margin-top:14px">카드를 여는 열쇠는 이 컴퓨터의 이 브라우저에만 있어요. 다른 컴퓨터로 옮기거나 인터넷 사용 기록을 지우면, 학생들이 연결 QR을 다시 찍어야 해요.</div><button class="link" style="color:var(--red)" data-a="reset">새 학급으로 다시 시작</button>`:''}</section>
+  <section>${T.id?stage('스터디 연결 QR: '+esc(cname()),'학생은 처음 한 번만 찍어요.'):'<div class="stage empty"><p>학교와 반을 적으면<br>여기에 연결 QR이 나타나요.</p></div>'}</section></div>`,
+ n:()=>`<div class="cols"><section><h2>학급 일정</h2><form data-f="ev"><textarea name="t" rows="4" aria-label="일정 글" placeholder="3월 2일(월) 입학식&#10;4월 27일~29일 1학기 중간고사&#10;5월 6일(수) 영어 수행평가">${esc(text)}</textarea><div class="row"><label style="flex:0 1 170px">학년도<select name="y">${[0,1].map(i=>`<option value="${schoolYear()+i}" ${sy===schoolYear()+i?'selected':''}>${schoolYear()+i}학년도</option>`).join('')}</select></label><button class="btn">날짜 찾아 넣기</button></div></form>
+  ${evs().length?`<ul class="evs" style="margin-top:12px">${evs().map(x=>{const i=T.ev.indexOf(x);return `<li><input type="checkbox" data-c="on" data-n="${i}" ${x.on===false?'':'checked'} aria-label="${esc(x.title)} QR에 넣기"><span>${esc(x.title)}<br><span class="muted">${pretty(x.date)}${x.end?' ~ '+pretty(x.end):''}</span></span><select data-c="ty" data-n="${i}" aria-label="${esc(x.title)} 종류">${TY.map(t=>`<option ${t===x.ty?'selected':''}>${t}</option>`).join('')}</select><button class="del" data-a="evDel" data-n="${i}" aria-label="${esc(x.title)} 지우기">×</button></li>`}).join('')}</ul>`:'<p class="muted" style="margin-top:10px">학사일정을 그대로 붙여 넣으면 날짜와 이름을 찾아요. 지난 일정은 QR에 넣지 않아요.</p>'}
+  <h2 style="margin-top:24px">전달사항</h2><textarea id="no" rows="4" aria-label="전달사항" placeholder="한 줄에 하나씩 적으세요.">${esc(T.no)}</textarea><p class="muted">학생 이름처럼 개인 정보는 적지 마세요. 학급 QR은 잠겨 있지 않아요.</p>
+  <details ${T.useT?'open':''}><summary>시간표도 보내기</summary><label class="chk"><input type="checkbox" id="useT" ${T.useT?'checked':''}> 이 시간표를 QR에 넣기</label><table><tr><th></th>${[1,2,3,4,5].map(d=>`<th>${DAY[d]}</th>`).join('')}</tr>${[1,2,3,4,5,6,7].map(p=>`<tr><th>${p}</th>${[1,2,3,4,5].map(d=>`<td><input maxlength="12" data-c="tt" data-n="${d}-${p}" value="${esc(T.tt[d+'-'+p])}" aria-label="${DAY[d]}요일 ${p}교시"></td>`).join('')}</tr>`).join('')}</table></details></section>
+  <section>${!T.id?'<div class="stage empty"><p>먼저 학급 연결에서<br>우리 반 정보를 저장하세요.</p></div>':evs().some(x=>x.on!==false)||T.no.trim()||T.useT?stage('학급 QR: '+esc(cname()),'일정이 많으면 여러 장이 번갈아 나와요.'):'<div class="stage empty"><p>일정이나 전달사항을 적으면<br>여기에 학급 QR이 나타나요.</p></div>'}</section></div>`,
+ s:()=>`<div class="cols"><section><h2>나눔 카드 열기</h2>${T.id?`<video id="cam" playsinline muted hidden></video><p id="ci" class="muted" role="status">학생 화면의 QR을 카메라로 찍거나, 받은 코드를 붙여 넣으세요.</p><div class="row" style="margin:10px 0 18px"><button class="btn" data-a="cam">카메라로 찍기</button><label class="btn line" style="flex:none;cursor:pointer;display:flex;align-items:center">QR 사진 고르기<input type="file" id="qf" accept="image/*" multiple hidden></label></div><form data-f="code"><label>받은 코드<textarea name="c" rows="3" required></textarea></label><div><button class="btn line">코드로 열기</button></div></form>`:'<p>먼저 학급 연결에서 우리 반 정보를 저장하세요.</p>'}
+  <div class="note" style="margin-top:20px">학생이 고른 내용만 들어 있어요. 마음 기록과 일기는 앱에서 보낼 수 없게 되어 있어요. 번호와 이름은 학생이 직접 적은 것이니 본인인지 확인하세요.</div></section>
+  <section><h2>받은 카드 ${cards.length}장</h2>${cards.map((o,i)=>`<article class="card"><h2>${o.no?o.no+'번 ':''}${esc(o.nm)}</h2><p class="muted">${pretty(o.at)}에 만든 카드, 학생 제공</p>
+   ${o.c?`<div class="ask"><b>상담 신청</b><br>${pretty(o.c.d)} ${esc(o.c.w)}, ${esc(o.c.p)}${o.c.m?`<br>${esc(o.c.m)}`:''}</div>`:''}
+   ${o.w?`<h3>공부 요약 <span class="muted">${pretty(o.w.a)} ~ ${pretty(o.w.b)}</span></h3>${o.w.s.map(([n,m,g])=>`<div class="line"><span>${esc(n)}</span><span><b>${mTxt(m)}</b>${g?` <span class="muted">/ 목표 ${g}시간</span>`:''}</span></div>`).join('')}<p style="margin-top:6px">할 일 ${o.w.t}개 중 ${o.w.d}개 마침</p>`:''}
+   ${o.g?`<h3>진로와 성적</h3>${o.g.h?`<div class="line"><span>희망 진로</span><b>${esc(o.g.h)}</b></div>`:''}${o.g.gr.map(([t,v])=>`<div class="line"><span>${esc(t)} 내신 평균 <span class="muted">(${o.g.sys}등급제)</span></span><b>${v.toFixed(2)}</b></div>`).join('')}${o.g.mk.map(([n,d,g])=>`<div class="line"><span>${esc(n)}</span><span>${g.map(([s,v])=>`${esc(s)} <b>${v}</b>`).join(', ')}</span></div>`).join('')}`:''}
+   <div class="row" style="margin-top:12px"><button class="btn line" data-a="cardCopy" data-n="${i}">글 복사</button><button class="link" data-a="cardDel" data-n="${i}">닫기</button></div></article>`).join('')||'<p class="muted">아직 연 카드가 없어요.</p>'}<p class="muted">받은 카드는 저장하지 않아요. 이 창을 닫으면 사라지니, 필요한 내용은 복사해서 살피온의 학생 기록에 붙여 넣으세요.</p></section></div>`};
+let cur='';
+async function draw(){const q=$('#qr');if(!q)return;clearInterval(qrT);try{cur=await code(tab);await showQr(q,parts(cur,T.web?APP:''))}catch(e){q.textContent=camErr(e)}}
+function render(){stopCam();$('#nav').innerHTML=[['c','학급 연결'],['n','학급 소식'],['s','나눔 카드']].map(([k,l])=>`<button data-a="tab" data-n="${k}" ${k===tab?'aria-current="page"':''}>${l}</button>`).join('');$('#m').innerHTML=V[tab]();draw()}
+const n_=(v,a,b)=>Number.isFinite(+v)?Math.min(b,Math.max(a,+v)):a,st=(v,n)=>String(v??'').slice(0,n),ar=x=>Array.isArray(x)?x.filter(Array.isArray):[];
+function tidyCard(o){if(!isObj(o)||!isDay(o.at)||!o.nm)throw Error('bad');const r={no:n_(o.no,0,60),nm:st(o.nm,20),at:o.at};
+ if(isObj(o.c)&&isDay(o.c.d))r.c={d:o.c.d,w:st(o.c.w,10),p:st(o.c.p,20),m:st(o.c.m,150)};
+ if(isObj(o.w)&&isDay(o.w.a)&&isDay(o.w.b))r.w={a:o.w.a,b:o.w.b,s:ar(o.w.s).slice(0,30).map(x=>[st(x[0],20),Math.round(n_(x[1],0,1e4)),n_(x[2],0,100)]),d:Math.round(n_(o.w.d,0,999)),t:Math.round(n_(o.w.t,0,999))};
+ if(isObj(o.g))r.g={h:st(o.g.h,60),sys:o.g.sys===9?9:5,gr:ar(o.g.gr).slice(0,6).map(x=>[st(x[0],3),n_(x[1],1,9)]),mk:ar(o.g.mk).slice(0,4).map(x=>[st(x[0],30),st(x[1],10),ar(x[2]).slice(0,6).map(y=>[st(y[0],12),Math.round(n_(y[1],1,9))])])};return r}
+async function got(c){stopCam();if(c[0]!=='s'){render();return toast(c[0]==='c'?'연결 QR이에요. 학생이 찍는 QR입니다.':'학급 QR이에요. 학생이 찍는 QR입니다.')}
+ try{const k=await kdb('readonly',s=>s.get(T.id));if(!k)throw Error('key');cards.unshift(tidyCard(await openCard(k,T.id,c)));render();toast('카드를 열었어요.')}catch(e){render();toast(e.message==='key'?'이 브라우저에 여는 열쇠가 없어요. 연결 QR을 새로 만들어 주세요.':'열 수 없는 카드예요. 우리 반과 연결된 학생의 카드인지 확인하세요.')}}
+const A={tab(d){tab=d.n;render()},
+ async copy(){try{await navigator.clipboard.writeText(T.web&&cur.length<=ONE?APP+'#'+cur:cur);toast('복사했어요. 학급 단톡방에 붙여 넣을 수 있어요.')}catch{toast('복사하지 못했어요.')}},
+ async big(){const b=$('#big');b.innerHTML=`<h2>${esc(cname())} ${tab==='c'?'연결 QR':'학급 QR'}</h2><p>${T.web&&cur.length<=ONE?'휴대폰 카메라로 찍거나, ':''}살피온 스터디의 연결 메뉴에서 QR 찍기를 누르세요.</p><div id="bq"></div><button class="btn line" data-a="bigX">닫기</button>`;b.showModal();await showQr($('#bq'),parts(cur,T.web?APP:''))},bigX(){$('#big').close()},
+ reset(){if(confirm('연결 열쇠와 학급 정보를 모두 지울까요? 학생들이 보낸 카드를 더는 열 수 없어요.')){const i=T.id;kdb('readwrite',s=>s.delete(i)).catch(()=>{});T={s:'',g:1,b:'',id:'',p:'',web:true,ev:[],no:'',tt:{}};cards=[];save();render()}},
+ evDel(d){T.ev.splice(+d.n,1);save();render()},
+ cam(){const v=$('#cam');v.hidden=false;scanCam(v,t=>$('#ci').textContent=t,got).then(()=>{if(cam)$('#ci').textContent='학생 화면의 QR을 비춰 주세요.'}).catch(e=>{v.hidden=true;$('#ci').textContent=camErr(e)})},
+ async cardCopy(d){try{await navigator.clipboard.writeText(cardText(cards[d.n])+'\n(학생 제공)');toast('복사했어요.')}catch{toast('복사하지 못했어요.')}},cardDel(d){cards.splice(+d.n,1);render()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset)});
+$('#big').addEventListener('close',draw);
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target.dataset.f,d=Object.fromEntries(new FormData(e.target));
+ if(f==='cls'){Object.assign(T,{s:d.s.trim(),g:+d.g,b:d.b.trim().replace(/반$/,'')});if(!T.s||!T.b)return toast('학교와 반을 적어 주세요.');try{if(!T.id)await newKey()}catch{T.id='';return toast('이 브라우저에서는 열쇠를 만들 수 없어요. 크롬이나 엣지 최신 버전을 쓰세요.')}save();render();toast('저장했어요.')}
+ if(f==='ev'){const r=parseEvents(d.t,sy=+d.y).filter(x=>x.on);if(!r.length)return toast('날짜가 있는 일정을 찾지 못했어요.');const nw=r.filter(x=>(x.end||x.date)>=key()&&!T.ev.some(y=>y.date===x.date&&y.title===x.title));nw.forEach(x=>T.ev.push({title:x.title,date:x.date,end:x.end,ty:typ(x.title),on:true}));text='';save();render();const old=r.filter(x=>(x.end||x.date)<key()).length;toast(`일정 ${nw.length}개를 넣었어요.${old?` 지난 일정 ${old}개는 뺐어요. 새 학년 일정이면 학년도를 바꿔 다시 넣으세요.`:''}`)}
+ if(f==='code'){const r=gather()(d.c);r?.code?got(r.code):toast('살피온 코드가 아니에요.')}});
+let nt=0;document.addEventListener('input',e=>{if(e.target.id==='no'){const was=!!$('#qr');T.no=e.target.value;save();clearTimeout(nt);nt=setTimeout(()=>{if(was)return draw();const p=e.target.selectionStart;render();$('#no').focus();$('#no').setSelectionRange(p,p)},500)}});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(t.id==='web'){T.web=t.checked;save();draw()}if(t.id==='useT'){T.useT=t.checked;save();render()}if(d.c==='on'){T.ev[d.n].on=t.checked;save();render()}if(d.c==='ty'){T.ev[d.n].ty=t.value;save();draw()}if(d.c==='tt'){const v=t.value.trim();if(v)T.tt[d.n]=v;else delete T.tt[d.n];save();draw()}
+ if(t.id==='qf'&&t.files.length)scanFiles([...t.files]).then(c=>c&&c!=='part'?got(c):toast(c?'여러 장으로 된 QR이에요. 모든 장의 사진을 한꺼번에 고르세요.':'사진에서 QR을 찾지 못했어요.')).catch(()=>toast('사진을 읽지 못했어요.'))});
+if(!window.crypto?.subtle||!window.CompressionStream)$('#m').textContent='이 브라우저에서는 쓸 수 없어요. 크롬이나 엣지 최신 버전으로 열어 주세요.';else render();
+</script>
+</body>
+</html>

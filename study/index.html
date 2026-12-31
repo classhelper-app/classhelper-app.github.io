@@ -148,6 +148,9 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--green);font-weight:70
 #dlg label:not(.chk):not(.link):not(.list label){display:grid;gap:3px;font-size:14px;font-weight:600}#dlg label input,#dlg label select{font-size:16px;font-weight:400}#dlg{max-height:94dvh;overflow:auto}
 #dlg .sb{margin-left:33px;padding-bottom:6px}.sb.frm{width:auto;padding:0 0 6px}#dlg .chk:not(:has(:checked))+.sb{display:none}
 @media(max-width:380px){.fab{padding:0 12px;font-size:15px}}
+#bkAsk{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}
+#bkAsk>div{background:#fff;color:var(--ink);border-radius:12px;padding:22px;width:min(88vw,340px);text-align:center}
+#bkAsk .row{margin-top:16px;flex-wrap:nowrap}#bkAsk .btn{flex:1}
 </style>
 </head>
 <body>
@@ -1383,7 +1386,50 @@ document.addEventListener('change',e=>{
 document.addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)open[k]=e.target.open},true);
 let day=key();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&key()!==day){day=key();render()}});
 if(location.protocol==='https:'){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l);navigator.serviceWorker?.register('sw.js').catch(()=>{})}
-function takeHash(){const t=location.hash.slice(1);if(/^[cn]\.[\w-]+$/.test(t)&&t.length<4000){history.replaceState(null,'',location.pathname+location.search);gotCode(t)}}
+/* ---- 뒤로 가기(선생님 앱 v1.38.0과 같은 방식). 크롬은 화면을 누르지 않은 채 추가한 방문 기록을 뒤로 버튼에서 건너뛰므로,
+   누를 때 미리 BK_N칸을 쌓아 두고 뒤로를 누를 때마다 한 칸씩 쓴다. 확인 창을 <dialog>로 만들면 뒤로가 창만 닫으므로 div를 쓴다 ---- */
+const BK_N=8;let bkI=(history.state?.bk)|0,bkQuiet=false,bkT=null,bkW=null;
+function backArm(){if($('#bkAsk'))return;bkFree(false);try{while(bkI<BK_N){history.pushState({bk:bkI+1},'');bkI++}}catch{}}
+function bkFree(on){ // 앱을 열고 한 번도 누르지 않았을 때는 안드로이드 크롬의 CloseWatcher로 받는다
+  if(!on){if(bkW){const w=bkW;bkW=null;w.onclose=null;w.destroy()}return}
+  if(bkW||!('CloseWatcher' in window)||!isAnd)return;
+  try{bkW=new CloseWatcher();bkW.onclose=()=>{bkW=null;bkStep();if(!$('#bkAsk'))bkFree(true)}}catch{bkW=null}
+}
+function bkStep(){
+  if($('#bkAsk'))return;
+  if($('#dlg').open){const b=$('#dlg [data-a=bioNo]');return b?b.click():$('#dlg').close()}
+  if($('#bot').open)return A.botX();
+  if(!S.demo&&scr!=='open'){if(scr==='reset')return go('unlock')}
+  else if(tab!=='today')return A.tab({t:'today'});
+  bkAsk();
+}
+function bkAsk(){
+  const d=document.createElement('div');d.id='bkAsk';
+  d.innerHTML='<div role="alertdialog" aria-modal="true" aria-labelledby="bkQ" aria-describedby="bkM"><h2 id="bkQ">살피온 스터디를 닫을까요?</h2><p id="bkM">뒤로 버튼을 한 번 더 눌러도 닫혀요.</p><div class="row"><button class="btn line" data-a="bkStay">계속 쓰기</button><button class="btn" id="bkX" data-a="bkExit">닫기</button></div></div>';
+  d.addEventListener('click',e=>{if(e.target===d)A.bkStay()});document.body.append(d);
+  clearTimeout(bkT);bkT=setTimeout(bkBase,700); // 빠르게 두 번 눌러도 바로 꺼지지 않게 잠깐 기다린다
+}
+function bkBase(){if(bkI>0&&!bkQuiet){bkQuiet=true;history.go(-bkI)}}
+A.bkStay=()=>{clearTimeout(bkT);$('#bkAsk')?.remove();backArm()};
+A.bkExit=()=>{
+  clearTimeout(bkT);$('#bkX').disabled=true;try{window.close()}catch{}bkBase();
+  setTimeout(()=>{if(!$('#bkAsk'))return;history.back(); // 설치한 앱은 웹 코드로 끌 수 없는 기기가 있어 뒤로 버튼을 안내한다
+    setTimeout(()=>{if(!$('#bkAsk'))return;$('#bkX').hidden=true;$('#bkM').innerHTML='<b>뒤로 버튼을 한 번 더 누르면 닫혀요.</b>'},500)},400);
+};
+addEventListener('popstate',e=>{
+  if(location.hash)return; // QR 주소로 들어온 경우는 takeHash가 처리
+  const i=(e.state?.bk)|0,back=i<=bkI;bkI=i;
+  if(bkQuiet){bkQuiet=false;return}
+  if(!back)return;
+  bkStep();if(!bkI&&!$('#bkAsk'))backArm();
+});
+['pointerup','click','keydown'].forEach(v=>document.addEventListener(v,e=>{ // 진짜 누름일 때만 쌓는다
+  if(!e.isTrusted||(v==='keydown'&&(e.altKey||e.ctrlKey||e.metaKey||/^(Escape|Alt|Control|Shift|Meta|BrowserBack|GoBack)$/.test(e.key))))return;
+  if(navigator.userActivation&&!navigator.userActivation.isActive)return;
+  backArm();
+},true));
+bkFree(true);
+function takeHash(){const t=location.hash.slice(1);if(/^[cn]\.[\w-]+$/.test(t)&&t.length<4000){history.replaceState({bk:bkI},'',location.pathname+location.search);gotCode(t)}}
 takeHash();addEventListener('hashchange',takeHash);
 if(!LOCK)try{const o=clean(JSON.parse(localStorage.getItem(KEY)));if(o&&o.ready&&!o.demo)S=o}catch{}
 render();

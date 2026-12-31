@@ -320,7 +320,7 @@ const V={
 today(){
   const k=key(),ts=S.tasks.filter(t=>t.date===k),late=S.tasks.filter(t=>t.date<k&&!t.done),d=ts.filter(t=>t.done).length,w=new Date().getDay(),up=upcoming().slice(0,3),ask=S.acts.filter(a=>a.st==='join'&&diff(actEnd(a))<0).length;
   const row=[1,2,3,4,5,6,7].map(p=>S.table[w+'-'+p]||'');
-  return `<div class="head"><h1>${pretty(k)}</h1><p>${!ts.length?'할 일을 적으면 씨앗이 심어집니다.':d===ts.length?'오늘 심은 씨앗이 모두 자랐어요.':`씨앗 ${ts.length}개 중 ${d}개가 자랐어요.`}</p>${garden(ts)}</div>
+  return `<div class="head"><h1>${pretty(k)}</h1><p>${!ts.length?'할 일을 적으면 씨앗이 심기고, 마치면 새싹으로 자라요.':d===ts.length?'오늘 심은 씨앗이 모두 자랐어요.':`씨앗 ${ts.length}개 중 ${d}개가 자랐어요.`}</p>${garden(ts)}</div>
   <div class="body cols"><div>
   ${extraToday()}${noticeBox()}${storyBox()}
   ${ask?`<div class="note row between"><span>끝난 행사가 ${ask}개 있어요. 참여 기록을 남겨 보세요.</span><button class="link" data-a="tab" data-t="act">기록하기</button></div>`:''}

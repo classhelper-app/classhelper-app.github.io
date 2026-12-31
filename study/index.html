@@ -151,6 +151,9 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--green);font-weight:70
 #bkAsk{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}
 #bkAsk>div{background:#fff;color:var(--ink);border-radius:12px;padding:22px;width:min(88vw,340px);text-align:center}
 #bkAsk .row{margin-top:16px;flex-wrap:nowrap}#bkAsk .btn{flex:1}
+#prn{display:none}
+@media print{@page{size:A4 landscape;margin:10mm}body.prn{background:#fff}body.prn>:not(#prn){display:none!important}body.prn #prn{display:block;color:#111;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#prn h1{font-size:20pt;margin-bottom:3mm}#prn table{width:100%;border-collapse:collapse;table-layout:fixed}#prn th,#prn td{width:14.28%!important}#prn th{border:1px solid #888;padding:1.5mm;font-size:11pt;text-align:center;background:#f1f3f5}#prn td{border:1px solid #888;height:25mm;padding:1.2mm;vertical-align:top;text-align:left;font-size:9.5pt;line-height:1.3}#prn tr{break-inside:avoid}#prn td>b{font-size:12pt}#prn td>small{font-size:8pt;margin-left:1mm}#prn .six td{height:21mm}#prn .o{opacity:.4}#prn p{border-left:1mm solid;padding-left:1mm;margin-top:.8mm;min-height:3.5mm}#prn p span{color:#111}}
 </style>
 </head>
 <body>
@@ -724,11 +727,23 @@ function schBox(){
 let cm=null,cd=null;
 function calView(){
   const m=cm||key().slice(0,7),first=m+'-01',st=add(first,-dt(first).getDay()),sel=cd||key(),it=k=>[...S.events.filter(e=>e.date<=k&&(e.end||e.date)>=k).map(e=>e.type===SCH?['#7c3aed','학사 일정',e.title]:['#b45309',e.type,e.title]),...S.acts.filter(a=>a.date<=k&&actEnd(a)>=k).map(a=>['#157a52',a.st==='new'?'학교 행사':a.st==='join'?'참여할 행사':'참여한 행사',a.title]),...S.tasks.filter(t=>t.date===k).map(t=>['#2563eb',t.done?'마친 일':'할 일',t.text])],x=it(sel);
-  return `<section><div class="row between"><h2>${+m.slice(0,4)}년 ${+m.slice(5)}월</h2><span class="row"><button class="btn line" data-a="calM" data-n="-1" aria-label="이전 달">‹</button><button class="btn line" data-a="calM" data-n="1" aria-label="다음 달">›</button></span></div>
+  return `<section><div class="row between"><h2>${+m.slice(0,4)}년 ${+m.slice(5)}월</h2><span class="row"><button class="btn line" data-a="calM" data-n="-1" aria-label="이전 달">‹</button><button class="btn line" data-a="calM" data-n="1" aria-label="다음 달">›</button><button class="btn line" data-a="calPrint">인쇄</button></span></div>
   <div class="cal">${DAY.map((d,i)=>`<span class="${['sun',,,,,,'sat'][i]||''}">${d}</span>`).join('')}${[...Array(42)].map((_,i)=>add(st,i)).filter((k,i)=>i<35||k.slice(0,7)===m||(i>=35&&add(st,35).slice(0,7)===m)).map(k=>{const v=it(k),cs=[...new Set(v.map(q=>q[0]))];return `<button data-a="calD" data-id="${k}" class="${k.slice(0,7)!==m?'out':''} ${k===key()?'now':''} ${dayC(k)}" aria-pressed="${k===sel}" aria-label="${pretty(k)} ${holName(k)} ${v.length}건">${dt(k).getDate()}<i>${cs.map(c=>`<u style="background:${c}"></u>`).join('')}</i></button>`}).join('')}</div>
   <h3 class="sub"><span class="${dayC(sel)}">${pretty(sel)}${holName(sel)?' '+esc(holName(sel)):''}</span></h3>${x.length?`<ul class="list">${x.map(([c,l,t])=>`<li><span class="tag" style="--c:${c}">${esc(l)}</span><span class="grow">${esc(t)}</span></li>`).join('')}</ul>`:'<p class="muted">적어 둔 것이 없어요.</p>'}</section>`;
 }
-const CA={calM(d){const[y,m]=(cm||key().slice(0,7)).split('-').map(Number),q=new Date(y,m-1+ +d.n,1);cm=key(q).slice(0,7);cd=cm===key().slice(0,7)?key():cm+'-01';render()},calD(d){cd=d.id;cm=d.id.slice(0,7);render()}};
+/* 보고 있는 달을 A4 가로 한 장으로 인쇄한다. 할 일은 개인 기록이라 넣지 않는다 */
+function calPrint(){
+  const m=cm||key().slice(0,7),first=m+'-01',st=add(first,-dt(first).getDay()),n=Math.ceil((dt(first).getDay()+new Date(+m.slice(0,4),+m.slice(5),0).getDate())/7);
+  const ev=[...S.events.map(e=>[e.type===SCH?'#7c3aed':'#b45309',e,e.end||e.date]),...S.acts.map(a=>['#157a52',a,actEnd(a)])].sort((a,b)=>byDate(a[1],b[1]));
+  const cell=k=>{const h=holName(k);return `<td class="${k.slice(0,7)!==m?'o':''}"><b class="${dayC(k)}">${dt(k).getDate()}</b>${h?`<small class="sun">${esc(h)}</small>`:''}${ev.filter(([,e,z])=>e.date<=k&&z>=k).map(([c,e])=>`<p style="border-color:${c}"><span>${e.date===k||!dt(k).getDay()||k===first?esc(e.title):'〃'}</span></p>`).join('')}</td>`};
+  let o=$('#prn');if(!o){o=document.createElement('div');o.id='prn';document.body.append(o)}
+  o.innerHTML=`<h1>${+m.slice(0,4)}년 ${+m.slice(5)}월</h1><table class="${n>5?'six':''}"><thead><tr>${DAY.map((d,i)=>`<th class="${['sun',,,,,,'sat'][i]||''}">${d}</th>`).join('')}</tr></thead><tbody>${[...Array(n)].map((_,w)=>`<tr>${DAY.map((_,i)=>cell(add(st,w*7+i))).join('')}</tr>`).join('')}</tbody></table>`;
+  document.body.classList.add('prn');
+  if(typeof window.print!=='function')return toast('이 화면에서는 인쇄할 수 없어요. 크롬이나 사파리에서 열어 주세요.');
+  window.print();
+}
+addEventListener('afterprint',()=>{document.body.classList.remove('prn');$('#prn')?.remove()});
+const CA={calPrint,calM(d){const[y,m]=(cm||key().slice(0,7)).split('-').map(Number),q=new Date(y,m-1+ +d.n,1);cm=key(q).slice(0,7);cd=cm===key().slice(0,7)?key():cm+'-01';render()},calD(d){cd=d.id;cm=d.id.slice(0,7);render()}};
 /* ---- 공부 비서: 적은 말을 규칙으로 알아듣고, 확인을 받은 뒤 저장한다. 인터넷으로 보내지 않는다 ---- */
 const BOT=[];let mic=null;
 const HELP='<b>이렇게 말해 보세요</b><ul><li>내일까지 수학 문제집 45쪽</li><li>다음 주 화요일 영어 수행평가</li><li>수학 50분 공부했어</li><li>1학년 2학기 공통수학2 4학점 2등급</li><li>과학 25분 시작</li><li>이번 주 공부 시간, 다음 시험, 내일 시간표, 내신 평균</li><li>공부 계획 짜 줘</li></ul>';

@@ -1,0 +1,22 @@
+{
+ "name": "문서 스캔",
+ "short_name": "문서 스캔",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f4f6f8",
+ "theme_color": "#0b6b4f",
+ "lang": "ko",
+ "icons": [
+  {
+   "src": "/scan/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/scan/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
